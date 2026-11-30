@@ -37,6 +37,20 @@ Abra **http://localhost:3000**.
 
 Na tela de login há o botão **“Usar conta de demonstração”**, que preenche os campos.
 
+### Testes automatizados
+
+```powershell
+npm test
+```
+
+São **24 testes** (8 de cadastro e login, 8 de entradas e saídas e 8 de metas), feitos com o
+executor de testes nativo do Node.js e guardados em [`tests/`](tests/). Eles executam o código
+real do sistema (validações, conversão para centavos, cálculo do saldo e operações das metas).
+Só o Firebase é trocado por um banco de dados simulado, então não usam a internet nem alteram
+dados reais. As regras do Firestore e as telas não fazem parte desses testes.
+
+Para os testes é preciso **Node.js 22.15+** (ou 24+).
+
 ### Configuração do Firebase (só uma vez)
 
 O projeto já está ligado ao Firebase `corta-ai-bd1c1` (configuração em `src/lib/firebase.ts`).
